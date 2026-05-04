@@ -599,12 +599,12 @@ export function ParallaxBars({ config, darkMode = false }: ParallaxBarsProps & {
                       {/* Prismatic Top Edge Emissive Glow */}
                       <motion.div
                         className="absolute top-0 left-0 right-0 h-[2px] pointer-events-none z-20"
+                        style={{ backgroundSize: '200% 100%' }}
                         variants={{
                           rest: { 
                             opacity: 0.4,
                             background: 'linear-gradient(90deg, rgba(124, 137, 255, 0.4), rgba(160, 140, 255, 0.4), rgba(124, 137, 255, 0.4))',
                             boxShadow: `0 -1px 12px rgba(124, 137, 255, ${0.3 * brightness}), 0 0 0px rgba(255, 255, 255, 0)`,
-                            backgroundSize: '200% 100%'
                           },
                           individualHover: { 
                             opacity: 1,
@@ -614,11 +614,12 @@ export function ParallaxBars({ config, darkMode = false }: ParallaxBarsProps & {
                             transition: { duration: 0.2 }
                           }
                         }}
-                    animate={{
-                        backgroundPosition: ['0% 0%', '200% 0%'],
-                        transition: { duration: 3, repeat: Infinity, ease: "linear" }
-                    }}
-                  />
+                        initial="rest"
+                        animate={{
+                            backgroundPosition: ['0% 0%', '200% 0%'],
+                            transition: { duration: 3, repeat: Infinity, ease: "linear" }
+                        }}
+                      />
                   
                   {/* Side structural highlight */}
                   <div className="absolute inset-y-0 left-0 w-[1px] bg-white/[0.15] blur-[0.5px]" />
